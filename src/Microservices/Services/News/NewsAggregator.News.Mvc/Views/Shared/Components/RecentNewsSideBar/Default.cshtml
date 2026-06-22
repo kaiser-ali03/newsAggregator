@@ -1,0 +1,44 @@
+﻿@model IReadOnlyCollection<News>
+
+<div class="recent-news-side-bar">
+    <h4 class="fst-italic">Recent news</h4>
+    <ul class="list-unstyled">
+        @foreach (var news in Model)
+        {
+            <li class="recent-news-side-bar__item">
+                <div class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 border-top">
+                    <div class="col">
+                        @if (news.Editor?.Source is not null)
+                        {
+                            <div class="recent-news-side-bar__item__news-source">
+                                <img class="recent-news-side-bar__item__news-source__logo" src="@news.Editor.Source.Logo?.Small" />
+                                <a class="recent-news-side-bar__item__news-source__title text-decoration-none" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="@news.Editor.Source.Title" asp-route="Source" asp-route-id="@news.Editor.Source.Id">
+                                    <small>@news.Editor.Source.Title</small>
+                                </a>
+                            </div>
+                        }
+                        <a class="text-decoration-none" asp-route="News" asp-route-id="@news.Id">
+                            <h6 class="mb-0">@news.Title</h6>
+                        </a>
+                        @if (news.PublishedAt is not null)
+                        {
+                            <small class="text-body-secondary">
+                                <time datetime="@news.PublishedAt?.ToString("dd-MM-yyyyTHH:mm:sszzz")" format="MMM. DD, YYYY, h:mm A Z">
+                                    @news.GetFormattedPublishedAt()
+                                </time>
+                            </small>
+                        }
+                    </div>
+                </div>
+            </li>
+        }
+    </ul>
+    <div class="d-grid">
+        <button class="w-100 btn btn-primary btn-lg">
+            <a class="text-decoration-none text-reset" asp-route="NewsList">
+                More news
+            </a>
+        </button>
+    </div>
+</div>
+
